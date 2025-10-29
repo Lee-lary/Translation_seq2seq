@@ -1,0 +1,14 @@
+1、分词并编码：
+    英文和中文分别进行分词，中文直接切成单个字符，英文使用jieba-TreebankWordTokenizer()API进行分词，并映射成数字序列。
+
+2、自定义collate_fn，来自定义批堆叠模式——分块padding，而不是全局padding
+
+3、定义模型：
+    ①Encoder-传统RNN，取每个序列最有一个有效时间步
+    ②Decoder以单个token为单位进行forward，输入token+h_0，输出预测单个token的词表概率和h_n
+
+4、训练：
+    以每个token为单位计算交叉熵损失
+
+5、预测：
+    自回归生产
